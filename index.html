@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DnD Character Creator Randomizer</title>
+    <style>
+        button,
+        div {
+            margin-top: 10px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        div {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px;
+            width: 250px;
+        }
+
+        h1 {
+            color: #4CAF50;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>DnD Character Creator Randomizer</h1>
+    <button onclick="randomizeCharacter()">Randomize Character</button>
+    <div id="character-race"></div>
+    <div id="character-subrace"></div>
+    <div id="character-breath"></div>
+    <div id="character-background"></div>
+    <div id="character-class"></div>
+    <div id="character-stats"></div>
+
+    <script>
+        const characterData = {
+            races: [
+                 {
+                    name: "Dragonborn",
+                    subraces: [
+                        { name: "Dragonborn" },
+                        { name: "Draconblood" },
+                        { name: "Ravenite" },
+                        { name: "Chromatic" },
+                        { name: "Metallic" },
+                        { name: "Gem" }
+                    ],
+                    extraFields: {
+                        breath: [
+                            "Black/Amethyst",
+                            "Blue/Amethyst",
+                            "Brass/Crystal",
+                            "Bronze/Crystal",
+                            "Copper/Emerald",
+                            "Gold/Emerald",
+                            "Green/Sapphire",
+                            "Red/Sapphire",
+                            "Silver/Topaz",
+                            "White/Topaz"
+                        ]
+                    }
+                },
+                {
+                    name: "Dwarf",
+                    subraces: [
+                        { name: "Hill" },
+                        { name: "Mountain" },
+                        { name: "Mark of Warding" },
+                        { name: "Duergar" }
+                    ]
+                },
+                {
+                    name: "Elf",
+                   subraces: [
+                        { name: "High" },
+                        { name: "Wood" },
+                        { name: "Drow" },
+                        { name: "Pallid" },
+                        { name: "Sea" },
+                        { name: "Eladrin" },
+                        { name: "Shadar-kai" },
+                        { name: "Mark of Shadow" }
+                    ]
+                },
+                {
+                    name: "Gnome",
+                    subraces: [
+                        { name: "Forest" },
+                        { name: "Rock" },
+                        { name: "Deep" },
+                        { name: "Mark of Scribing" }
+                    ]
+                },
+                {
+                    name: "Half-Elf",
+                    subraces: [
+                        { name: "High" },
+                        { name: "Wood" },
+                        { name: "Drow" },
+                        { name: "Sea" },
+                        { name: "Mark of Detection" },
+                        { name: "Mark of Storm" }
+                    ]
+                },
+                {
+                    name: "Half-Orc",
+                    subraces: [
+                        { name: "Half-Orc" },
+                        { name: "Mark of Finding" },
+                        { name: "Orc" },
+                        { name: "Ixalan Orc" }
+                    ]
+                },
+                {
+                    name: "Halfling",
+                    subraces: [
+                        { name: "Lightfoot" },
+                        { name: "Stout" },
+                        { name: "Ghostwise" },
+                        { name: "Lotusden" },
+                        { name: "Mark of Hospitality" },
+                        { name: "Mark of Healing" }
+                    ]
+                },
+                {
+                    name: "Human",
+                    subraces: [
+                        { name: "Variant" },
+                        { name: "Mark of Finding" },
+                        { name: "Mark of Handling" },
+                        { name: "Mark of Making" },
+                        { name: "Mark of Passage" },
+                        { name: "Mark of Sentinel" }
+                    ]
+                },
+                {
+                    name: "Tiefling",
+                    subraces: [
+                        { name: "Asmodeus" },
+                        { name: "Baalzebul" },
+                        { name: "Dispater" },
+                        { name: "Fierna" },
+                        { name: "Glasya" },
+                        { name: "Levistus" },
+                        { name: "Mammom" },
+                        { name: "Mephistopheles" },
+                        { name: "Zariel" },
+                        { name: "Variant" }
+                    ]
+                },
+                {
+                    name: "Aasimar",
+                    subraces: [
+                        { name: "Aasimar" },
+                        { name: "Protector" },
+                        { name: "Scourge" },
+                        { name: "Fallen" }
+                    ]
+                },
+                {
+                    name: "Genasi",
+                    subraces: [
+                        { name: "Air" },
+                        { name: "Earth" },
+                        { name: "Fire" },
+                        { name: "Water" }
+                    ]
+                },
+                {
+                    name: "Goliath",
+                    subraces: [
+                        { name: "Cloud" },
+                        { name: "Fire" },
+                        { name: "Frost" },
+                        { name: "Hill" },
+                        { name: "Stone" },
+                        { name: "Storm" }
+                    ]
+                },
+                {
+                    name: "Gith",
+                    subraces: [
+                        { name: "Githyanki" },
+                        { name: "Gitzerai" }
+                    ]
+                },
+                {
+                    name: "Goblinoid",
+                    subraces: [
+                        { name: "Goblin" },
+                        { name: "Dankwood" },
+                        { name: "Ixalan" },
+                        { name: "Zendikar Goblin" },
+                        { name: "Hobgoblin" },
+                        { name: "Bugbear" }
+                    ]
+                },
+                {
+                    name: "Reptilian",
+                    subraces: [
+                        { name: "Changeling" },
+                        { name: "Kobold" },
+                        { name: "Lizardfolk" },
+                        { name: "Naga" },
+                        { name: "Tortle" },
+                        { name: "Yuan-Ti" }
+                    ]
+                },
+                {
+                    name: "Avian",
+                    subraces: [
+                        { name: "Aarakocra" },
+                        { name: "Kenku" },
+                        { name: "Owlkin" },
+                        { name: "Siren" },
+                        { name: "Ibis Aven" },
+                        { name: "Hawk Aven" }
+                    ]
+                },
+                {
+                    name: "Piscine",
+                    subraces: [
+                        { name: "Grung" },
+                        { name: "Locathah" },
+                        { name: "Triton" },
+                        { name: "Blue Merfolk" },
+                        { name: "Green Merfolk" },
+                        { name: "Zendikar Merfolk" }
+                    ]
+                },
+                {
+                    name: "Mammalian",
+                    subraces: [
+                        { name: "Centaur" },
+                        { name: "Hadozee" },
+                        { name: "Harengon" },
+                        { name: "Giff" },
+                        { name: "Leonin" },
+                        { name: "Loxodon" },
+                        { name: "Minotaur" },
+                        { name: "Satyr" },
+                        { name: "Shifter" },
+                        { name: "Tabaxi" }
+                    ]
+                },
+                {
+                    name: "Exotic",
+                    subraces: [
+                        { name: "Autognome" },
+                        { name: "Fairy" },
+                        { name: "Firbolg" },
+                        { name: "Kor" },
+                        { name: "Plasmoid" },
+                        { name: "Simic" },
+                        { name: "Thri-kreen" },
+                        { name: "Warforged" },
+                        { name: "Vampire" },
+                        { name: "Vedalken" }
+                    ]
+                },
+                {
+                    name: "Lineage: Reroll for Race",
+                    subraces: [
+                        { name: "Dhampir" },
+                        { name: "Hexblood" },
+                        { name: "Reborn" },
+                        { name: "Lycan" }
+                    ]
+                },
+
+            ],
+            classes: ['Artificer','Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Paladin', 'Ranger', 'Rogue', 'Sorcerer', 'Warlock', 'Wizard'],
+            backgrounds: ["Acolyte", "Artisan", "Athlete", "Charlatan", "Criminal", "Entertainer", "Farmer", "Guard", "Guide", "Hermit", "Merchant", "Noble", "Outlander", "Sage", "Sailor", "Scribe", "Soldier", "Urchin", "Ravnican", "Strixhaven"],
+            stats: ["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"]
+        };
+
+        function rollDie(numFaces) {
+            return Math.floor(Math.random() * numFaces) + 1;
+        }
+
+        function randomizeStat() {
+            return Math.floor(Math.random() * 16) + 3;
+        }
+
+        function displayInitialValues() {
+            const statsDiv = document.getElementById('character-stats');
+            statsDiv.innerHTML = characterData.stats.map(stat => `<p>${stat}: ??</p>`).join('');
+
+            const classDiv = document.getElementById('character-class');
+            classDiv.innerHTML = `<p>Class: ??</p>`;
+
+            const raceContainer = document.getElementById('character-race');
+            const subraceContainer = document.getElementById('character-subrace');
+            const breathContainer = document.getElementById('character-breath');
+
+            raceContainer.innerHTML = '<select id="race-select"><option value="">Select Race</option>'
+                + characterData.races.map(race => `<option value="${race.name}">${race.name}</option>`).join('')
+                + '</select>';
+
+            document.getElementById('race-select').addEventListener('change', function () {
+                const selectedRace = characterData.races.find(race => race.name === this.value);
+                if (!selectedRace) return;
+
+                if (selectedRace.subraces.length > 0) {
+                    subraceContainer.innerHTML = '<select id="subrace-select"><option value="">Select Subrace</option>'
+                        + selectedRace.subraces.map(subrace => `<option value="${subrace.name}">${subrace.name}</option>`).join('')
+                        + '</select>';
+                } else {
+                    subraceContainer.innerHTML = '<p>No Subraces</p>';
+                }
+
+                if (selectedRace.extraFields && selectedRace.extraFields.breath) {
+                    breathContainer.innerHTML = '<select id="breath-select"><option value="">Select Breath</option>'
+                        + selectedRace.extraFields.breath.map(breath => `<option value="${breath}">${breath}</option>`).join('')
+                        + '</select>';
+                } else {
+                    breathContainer.innerHTML = '';
+                }
+            });
+
+            const backgroundDiv = document.getElementById('character-background');
+            backgroundDiv.innerHTML = `<p>Background: ??</p>`;
+        }
+
+        function checkCharacterStatus() {
+            const constitution = parseInt(document.querySelector('#character-stats p:nth-child(3)').textContent.split(': ')[1]);
+            const className = document.getElementById('character-class').textContent.split(': ')[1];
+            if (className === 'Wizard' && constitution < 5) {
+                alert("Your Wizard has low Constitution and has perished!");
+            }
+        }
+
+        function randomizeCharacter() {
+
+            // generate random stats
+            let stats = {}
+            for (const stat of characterData.stats) {
+                stats[stat] = randomizeStat()
+            }
+
+            // random class
+            const chosenClass = characterData.classes[Math.floor(Math.random() * characterData.classes.length)];
+
+            // random race and subrace
+            const chosenRace = characterData.races[Math.floor(Math.random() * characterData.races.length)];
+            const chosenSubrace = chosenRace.subraces[Math.floor(Math.random() * chosenRace.subraces.length)];
+
+            // random background
+            const chosenBackground = characterData.backgrounds[Math.floor(Math.random() * characterData.backgrounds.length)];
+
+            // output data
+            const statsDiv = document.getElementById('character-stats');
+            statsDiv.innerHTML = Object.entries(stats).map(([key, value]) => `<p>${key}: ${value}</p>`).join('');
+            document.getElementById('character-class').innerHTML = `<p>Class: ${chosenClass}</p>`;
+            document.getElementById('character-race').innerHTML = `<p>Race: ${chosenRace.name}</p>`;
+            document.getElementById('character-subrace').innerHTML = `<p>Subrace: ${chosenSubrace.name}</p>`;
+            document.getElementById('character-background').innerHTML = `<p>Background: ${chosenBackground}</p>`;
+
+            // check for exceptions such as constitution too low
+            checkCharacterStatus();
+        }
+
+        // when page loads, display initial values
+        document.addEventListener('DOMContentLoaded', () => {
+            displayInitialValues();
+        });
+    </script>
+</body>
+
+</html>
